@@ -117,7 +117,7 @@ function firstPersons(units, lexById) {
 
 /**
  * Run every rule over parsed content.
- * @param {{manifest: object, patterns: object[], lexemes: object[], sentences: object[], levels: object[]}} raw
+ * @param {{manifest: object, patterns: object[], lexemes: object[], sentences: object[], levels: object[], dialogues?: object[]}} raw
  * @param {{fileOf?: Map<object,string>, phase?: number}} [opts]
  * @returns {{errors: object[], warnings: object[]}} entries are `{file, id, rule?, message}`
  */
@@ -268,6 +268,27 @@ export function validateContent(raw, { fileOf = new Map(), phase = 1 } = {}) {
     }
   }
 
+  // Rule 15 — dialogues (CONTENT_GUIDE §2.5)
+  const dialogues = raw.dialogues ?? [];
+  dupes(dialogues, "dialogue", "dialogues");
+  const liveSentences = new Set(sentences.filter((s) => !s.retired).map((s) => s.id));
+  for (const d of dialogues) {
+    const f = "dialogues";
+    if (!d.title) err(d, f, 15, "dialogue has no title");
+    if (!SITUATIONS.includes(d.situation)) err(d, f, 15, `situation "${d.situation}" not allowed`);
+    if (!manifestLevels.has(d.level)) err(d, f, 15, `level "${d.level}" is not in the manifest`);
+    const turns = Array.isArray(d.turns) ? d.turns : [];
+    turns.forEach((t, i) => {
+      if (t.by !== "them" && t.by !== "you") err(d, f, 15, `turn ${i}: by must be "them" or "you", got ${JSON.stringify(t.by)}`);
+      if (t.s !== undefined) {
+        if (!liveSentences.has(t.s)) err(d, f, 15, `turn ${i}: unknown or retired sentence "${t.s}"`);
+        if (t.ro !== undefined || t.en !== undefined) err(d, f, 15, `turn ${i}: give either a sentence id or ro/en, not both`);
+      } else if (t.by === "you") err(d, f, 15, `turn ${i}: your lines must be sentence ids (so they can be credited)`);
+      else if (!t.ro || !t.en) err(d, f, 15, `turn ${i}: an inline partner line needs ro and en`);
+    });
+    if (turns.filter((t) => t.by === "you").length < 2) err(d, f, 15, "a dialogue needs at least 2 of your lines");
+  }
+
   // Rule 10 — pattern/level references in other files
   for (const p of patterns) {
     if (p.level && !manifestLevels.has(p.level)) err(p, "patterns.json", 10, `level "${p.level}" is not in the manifest`);
@@ -283,7 +304,7 @@ export function validateContent(raw, { fileOf = new Map(), phase = 1 } = {}) {
     else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) scan(item, fallback, v, `${path}.${k}`);
   };
   scan(manifest, "manifest.json", manifest, "manifest");
-  for (const [items, fallback] of [[patterns, "patterns.json"], [lexemes, "lexemes"], [sentences, "sentences"], [levels, "levels"]]) {
+  for (const [items, fallback] of [[patterns, "patterns.json"], [lexemes, "lexemes"], [sentences, "sentences"], [levels, "levels"], [raw.dialogues ?? [], "dialogues"]]) {
     for (const item of items) scan(item, fallback, item, "$");
   }
 
@@ -432,6 +453,7 @@ export function readContentDir(dir) {
     lexemes: paths.lexemes.flatMap((p) => tag(read(p), p)),
     sentences: paths.sentences.flatMap((p) => tag(read(p), p)),
     levels: paths.levels.map((p) => tag([read(p)], p)[0]),
+    dialogues: paths.dialogues.flatMap((p) => tag(read(p), p)),
   };
   return { raw, fileOf };
 }

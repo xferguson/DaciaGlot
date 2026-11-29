@@ -4,12 +4,13 @@ import { similarGroups, similarIndex } from "../core/similar.js";
 
 /**
  * Paths (relative to the content root) of every file a manifest lists.
- * @param {{packs?: {lexemes?: string[], sentences?: string[]}, levels?: string[]}} manifest
+ * @param {{packs?: {lexemes?: string[], sentences?: string[], dialogues?: string[]}, levels?: string[]}} manifest
  */
 export function packPaths(manifest) {
   return {
     lexemes: manifest.packs?.lexemes ?? [],
     sentences: manifest.packs?.sentences ?? [],
+    dialogues: manifest.packs?.dialogues ?? [],
     levels: (manifest.levels ?? []).map((id) => `levels/${id}.json`),
   };
 }
@@ -23,7 +24,8 @@ function pushTo(map, key, value) {
 /**
  * Build the in-memory Content from already-parsed JSON (ARCHITECTURE §2).
  * Retired sentences are dropped. Retired lexemes, patterns and levels stay, so ids in saved state still resolve.
- * @param {{manifest: object, patterns: object[], lexemes: object[], sentences: object[], levels: object[]}} raw
+ * `dialogues` is optional (older callers and tests pass none).
+ * @param {{manifest: object, patterns: object[], lexemes: object[], sentences: object[], levels: object[], dialogues?: object[]}} raw
  */
 export function indexContent(raw) {
   const sentences = new Map();
@@ -70,6 +72,7 @@ export function indexContent(raw) {
     sentencesByPattern,
     sentencesBySituation,
     sentencesByLexeme,
+    dialogues: new Map((raw.dialogues ?? []).filter((d) => !d.retired).map((d) => [d.id, d])),
   };
 }
 
@@ -82,11 +85,12 @@ export async function loadContent(baseUrl = "./content/") {
   };
   const manifest = await getJson("manifest.json");
   const paths = packPaths(manifest);
-  const [patterns, lexemePacks, sentencePacks, levels] = await Promise.all([
+  const [patterns, lexemePacks, sentencePacks, levels, dialoguePacks] = await Promise.all([
     getJson("patterns.json"),
     Promise.all(paths.lexemes.map(getJson)),
     Promise.all(paths.sentences.map(getJson)),
     Promise.all(paths.levels.map(getJson)),
+    Promise.all(paths.dialogues.map(getJson)),
   ]);
   return indexContent({
     manifest,
@@ -94,5 +98,6 @@ export async function loadContent(baseUrl = "./content/") {
     lexemes: lexemePacks.flat(),
     sentences: sentencePacks.flat(),
     levels,
+    dialogues: dialoguePacks.flat(),
   });
 }

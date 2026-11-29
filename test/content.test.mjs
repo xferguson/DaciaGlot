@@ -63,8 +63,9 @@ test("loadContent fetches the manifest then every pack", async () => {
     const c = await loadContent();
     assert.equal(requested[0], "./content/manifest.json");
     const { packs, levels } = raw.manifest;
-    assert.equal(requested.length, 1 + 1 + packs.lexemes.length + packs.sentences.length + levels.length);
+    assert.equal(requested.length, 1 + 1 + packs.lexemes.length + packs.sentences.length + levels.length + (packs.dialogues ?? []).length);
     assert.equal(c.sentences.size, raw.sentences.length);
+    assert.ok(c.dialogues.size > 0, "dialogues are loaded");
   } finally {
     globalThis.fetch = realFetch;
   }

@@ -380,3 +380,27 @@ input, select, progress { accent-color: var(--accent); }
 .tile { min-height: 44px; min-width: 44px; padding: 0 12px; font: inherit; font-size: 1.05rem; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; touch-action: manipulation; }
 .tile:disabled { opacity: .7; }
 .speak-word { min-height: 44px; min-width: 44px; padding: 0 8px; margin: 2px; font: inherit; font-size: 1.15rem; color: inherit; background: none; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Dialogues (FR-DL1…DL5) */
+.dialogues-link { flex-direction: column; min-height: 56px; margin-top: var(--gap); }
+.dialogues-link small { font-family: var(--font-body); font-weight: 400; font-size: .8rem; opacity: .85; }
+.dialogue-row { display: grid; gap: 4px; margin: 6px 0; }
+.dialogue-row.dim .list-row { opacity: .7; }
+.dialogue-row > .btn { justify-self: start; }
+.chat { display: flex; flex-direction: column; gap: 8px; margin: var(--gap) 0; }
+.bubble {
+  max-width: 85%; padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); color: var(--fg);
+}
+.bubble.them { align-self: flex-start; border-bottom-left-radius: 4px; }
+.bubble.you { align-self: flex-end; border-bottom-right-radius: 4px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.bubble.you.ok { border-color: var(--ok); }
+.bubble.you.bad { border-color: var(--err); }
+.bubble .who { font-size: .8rem; }
+.bubble .ro { margin: 2px 0; font-size: 1.1rem; }
+.bubble .en { margin: 2px 0; font-size: .9rem; }
+.bubble-tools { display: flex; gap: 8px; justify-content: flex-end; }
+.bubble-tools .btn.icon { font-size: .85rem; font-family: var(--font-body); }
+.card-dialogue .model { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.card-dialogue .model-ro { font-size: 1.15rem; margin: 0; flex: 1; }
+.dialogue-done { margin-top: var(--gap); }

@@ -13,6 +13,7 @@ app/content/
   levels/A1.json         Level
   lexemes/core.json      [Lexeme]   (split by pos or theme as files grow: verbs.json, nouns-work.json …)
   sentences/A1-<situation>.json   [Sentence]
+  dialogues/A1.json      [Dialogue]   (listed under packs.dialogues; optional)
 ```
 
 Bump `contentVersion` (date + counter) in every PR that changes content.
@@ -134,6 +135,29 @@ Bump `contentVersion` (date + counter) in every PR that changes content.
 
 Each can-do should have **≥5 linked sentences** by the end of Phase 3. Sentences link to a can-do through `canDo[]`.
 
+### 2.5 Dialogue (T43, PRD FR-DL1–DL5)
+
+```json
+{
+  "id": "d-a1-standup-01",
+  "title": "Daily stand-up",
+  "situation": "standup",
+  "level": "A1",
+  "partner": "Ioana",
+  "setting": "Your team lead asks what you are working on.",
+  "turns": [
+    { "by": "them", "s": "s-a1-standup-0018" },
+    { "by": "you",  "s": "s-a1-standup-0002" },
+    { "by": "them", "ro": "Da, sigur.", "en": "Yes, sure." }
+  ]
+}
+```
+
+- `by` is `them` (the partner, listened to) or `you` (produced by the learner).
+- **Your lines are always sentence ids** (`s`), so they carry tokens for answer checking and credit. Pick sentences that answer the partner's line naturally; the learner meets them in normal sessions first.
+- Partner lines should be sentence ids too where one fits. A short inline line (`ro` + `en`, no tokens) is allowed for glue such as *Și?*, *Bravo!*, *Imediat.*; keep them within A1 and follow §8.
+- At least 2 of your lines; 6–11 turns; one situation per dialogue. Ids are `d-<level>-<situation>-NN` and stable forever (`retired: true` to remove).
+
 ## 3. Transform op vocabulary (fixed)
 
 | op | Instruction shown | Notes |
@@ -170,6 +194,8 @@ Adding an op requires updating this table **and** the UI instruction renderer in
 12. `lemmaGloss` (optional) is not one lowercase word or a dotted compound (`be`, `get.up`), or a small-caps label (`NEG`), of at most 16 characters.
 13. `transparent` (lexeme) and `divergent` (pattern), when present, are booleans.
 14. The English (`en` of a sentence or transform) doesn't say which form Romanian wants (§8 rule 10): Romanian addresses "you" in the singular (*tu, te, îți, ai, faci*, *te rog*) and `en` has no `(sg.)`; Romanian uses the plural/formal (*voi, vă, aveți*) and `en` has no `(pl.)` or `(pl./formal)`; or a 1sg/1pl verb form that differs between the two (*mulțumesc/mulțumim*, not *am*) has no *I/me* or *we/us* in `en`.
+
+15. A dialogue has no title, an unknown `situation` or `level`, a turn whose `by` is not `them`/`you`, a `you` turn without a sentence id, a sentence id that is unknown or retired, a turn with both `s` and `ro`/`en`, an inline partner line without both `ro` and `en`, or fewer than 2 `you` turns. (Duplicate ids are rule 1; cedillas rule 8.)
 
 **Warnings:** a sentence with no `cloze` token; a sentence with no transforms (from Phase 2 on); `en` missing on a person transform; a lexeme with no sentences.
 

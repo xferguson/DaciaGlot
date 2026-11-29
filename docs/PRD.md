@@ -185,6 +185,18 @@ From the 2026-11-01 owner check-in: the app is too slow for an experienced polyg
 | FR-V4 | **Faster answers.** Production cards can be answered by speaking and self-grading per word, by word tiles, or by lenient typing. No card ever advances by itself (owner preference, 2026-11-01). (T35, EXP-09) | 3.6 |
 | FR-V5 | **Show the pace.** The session summary leads with new items and items per 10 minutes against a target; the dashboard shows weekly intake; Learn batch size adapts to pace and check accuracy. Local only. (T36, EXP-10) | 3.6 |
 
+### 4.10 Dialogues (Phase 3.8)
+
+From the owner's 2026-11-29 request: practise speaking in conversation, the step after flashcards. Experiment EXP-13.
+
+| ID | Requirement | Phase |
+|---|---|---|
+| FR-DL1 | **Dialogues.** A dialogue (CONTENT_GUIDE §2.5) is a short conversation with a named partner in one situation. The partner's lines appear one at a time as chat bubbles with audio (autoplay follows `settings.autoplay`) and the English on tap; on your turn you produce your line from its English, with the same answer modes as EN→RO cards (say and self-grade, tiles, type). Home links to a Dialogues list. (T43) | 3.8 |
+| FR-DL2 | **i+1 for dialogues.** Your lines are existing sentences. A dialogue is *ready* when at most one of your lines is a sentence you have not met (`seenSentences`); the list shows ready ones first with "n of m lines learned" and offers a Learn session on the dialogue's situation for the others. Any dialogue can still be played. (T43) | 3.8 |
+| FR-DL3 | **Credit, never penalty.** A line answered correctly counts as a review of its correctly produced cloze forms, exactly as FR-R7 (on-time `fm` cards reviewed, early ones get familiarity credit), except forms already on screen earlier in the dialogue (FR-S14) and lines you had not met, which are modelled first (Romanian and audio shown) and earn nothing. A wrong line changes no schedule. (T43) | 3.8 |
+| FR-DL4 | **Explicit steps.** Nothing advances by itself: each partner line ends on a *Your turn* / *Next* tap and each of your lines on Continue or Hard/Medium/Easy (owner preference). (T43) | 3.8 |
+| FR-DL5 | **Runs are remembered.** A finished run records `state.dialogues[id] = {runs, best, lastAt}` and adds its minutes to the day; the list shows the best run. (T43) | 3.8 |
+
 ## 5. Non-functional requirements
 
 | ID | Requirement |
@@ -216,6 +228,7 @@ From the 2026-11-01 owner check-in: the app is too slow for an experienced polyg
 | **3 · Progress** ✅ | Dashboard shows A1 completion from the real state; can-dos become checkable; `er` cards work; the coverage report runs in CI with every A1 can-do having ≥5 sentences; 400–600 sentences | T18–T23 |
 | **3.5 · Less repetition** | Each FR-R experiment is live and has had ≥1 owner check-in logged in `docs/EXPERIMENTS.md` | T25–T30 |
 | **3.6 · Pace** | Each FR-V experiment is live and has had ≥1 owner check-in logged in `docs/EXPERIMENTS.md` | T32–T36 |
+| **3.8 · Dialogues** | FR-DL1–DL5 live, one dialogue per situation, and ≥1 owner check-in on EXP-13 logged | T43 |
 | **4 · A2 pack** | Stage 3–4 content and A2 manifest; formal register; optional audio packs | epic E4 (tasks written when Phase 3 lands) |
 | **5 · Reading & personal** | Reading mode with tap-to-gloss feeding the selector; user-added sentences | epic E5 |
 

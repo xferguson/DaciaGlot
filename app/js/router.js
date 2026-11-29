@@ -1,14 +1,15 @@
 // Hash router. routes: { name: () => import(...) } where each module exports render(root, ctx).
 
-const KNOWN = ["home", "session", "settings", "lists", "dashboard", "lexeme"];
+const KNOWN = ["home", "session", "settings", "lists", "dashboard", "lexeme", "dialogues", "dialogue"];
+const NEEDS_ID = ["lexeme", "dialogue"];
 
 export function parseHash(hash) {
   const raw = (hash || "").replace(/^#\/?/, "");
   const [path, query = ""] = raw.split("?");
   const [name, ...rest] = path.split("/");
   const params = Object.fromEntries(new URLSearchParams(query));
-  if (name === "lexeme" && rest[0]) params.id = decodeURIComponent(rest[0]);
-  return { name, params, known: KNOWN.includes(name) && (name !== "lexeme" || !!params.id) };
+  if (NEEDS_ID.includes(name) && rest[0]) params.id = decodeURIComponent(rest[0]);
+  return { name, params, known: KNOWN.includes(name) && (!NEEDS_ID.includes(name) || !!params.id) };
 }
 
 export function start(routes, ctx) {
