@@ -319,7 +319,7 @@ Status values: `planned` → `live since YYYY-MM-DD` (set when the task's PR mer
 
 ## EXP-13 · Dialogues · [T43](tasks/T43-dialogues.md)
 
-- **Status:** planned
+- **Status:** live since 2026-11-29
 - **Request (2026-11-29):** "I'd really love to have some new functionality that allows me to continue practicing in the context of dialogue … as a next step of having the flashcards."
 - **Hypothesis:** saying sentences you already know as replies in a short conversation (a partner line you hear, then your line from its English) trains retrieval under conversational pressure, which isolated cards don't. Because your lines are existing sentences and credit their forms, dialogues replace some reviews instead of adding to them.
 - **Change:** a Dialogues list on Home; 12 A1 dialogues (one or two per situation except `me`, which is covered by getting-to-know) built from existing sentences plus a few short inline partner lines; i+1 readiness (all but one of your lines met); correct lines credit their forms (FR-R7 rules, primed and modelled lines excluded); wrong lines cost nothing.
