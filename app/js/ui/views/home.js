@@ -6,6 +6,7 @@ import { ring } from "../components/ring.js";
 import { currentLevelId } from "../models/dashboard.js";
 import { renderList } from "../components/topic-list.js";
 import { readyCount, situationName, focusParam } from "../models/lists.js";
+import { dialogueRows } from "../../core/dialogue.js";
 
 /** "≈ N min" for a session of `reviews` due cards and `fresh` new sentences (the PRD FR-S7 rates). */
 function minutes(reviews, fresh) {
@@ -33,6 +34,11 @@ export function render(root, ctx) {
 
   // Mode buttons, filtered by `settings.focus` (FR-S8, FR-S10). Re-rendered when the focus changes.
   const modes = root.querySelector("[data-modes]");
+  const dialoguesSub = () => {
+    const rows = ctx.content ? dialogueRows(ctx.state, ctx.content) : [];
+    const ready = rows.filter((r) => r.ready).length;
+    return rows.length ? `${ready} of ${rows.length} ready` : "none yet";
+  };
   const renderModes = () => {
     const focus = ctx.content ? ctx.state.settings.focus ?? [] : [];
     const now = Date.now();
@@ -54,7 +60,8 @@ export function render(root, ctx) {
         <a class="btn secondary mode" href="#/session?mode=quick${q}">Quick<small>${quickN ? `${quickN} due` : "nothing due"}</small><small>${quickN ? `≤ ${Math.min(5, Math.max(1, Math.round((quickN * SEC_PER_REVIEW) / 60)))} min` : "–"}</small></a>
         <a class="btn secondary mode" href="#/session?mode=learn${q}">Learn<small>${avail && ready ? `~${items} new` : "nothing new yet"}</small><small>${avail && ready ? `~${Math.max(1, Math.round((items * SEC_PER_NEW_FAST) / 60))} min` : "–"}</small></a>
         <a class="btn secondary mode" href="#/session?mode=review${q}">Review<small>${due ? `all ${due} due` : "nothing due"}</small><small>${due ? minutes(due, 0) : "–"}</small></a>
-      </div>`;
+      </div>
+      <a class="btn secondary block dialogues-link" href="#/dialogues">Dialogues<small>${dialoguesSub()}</small></a>`;
     if (focus.length) {
       modes.querySelector("[data-focus-chip]").hidden = false;
       modes.querySelector("[data-focus-name]").textContent = focus

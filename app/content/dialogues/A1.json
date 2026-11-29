@@ -1,0 +1,590 @@
+[
+  {
+    "id": "d-a1-standup-01",
+    "title": "Daily stand-up",
+    "situation": "standup",
+    "level": "A1",
+    "partner": "Ioana",
+    "setting": "Your team lead asks what you are working on.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-standup-0018"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0002"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-standup-0017"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0004"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-standup-0016"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0058"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-standup-0015"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0035"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-coaching-0036"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0029"
+      },
+      {
+        "by": "them",
+        "ro": "Da, sigur.",
+        "en": "Yes, sure."
+      }
+    ]
+  },
+  {
+    "id": "d-a1-standup-02",
+    "title": "Yesterday and today",
+    "situation": "standup",
+    "level": "A1",
+    "partner": "Mihai",
+    "setting": "A colleague catches up with you before the stand-up.",
+    "turns": [
+      {
+        "by": "them",
+        "ro": "Bună dimineața! Ce ai făcut ieri?",
+        "en": "Good morning! What did you (sg.) do yesterday?"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0009"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-standup-0013"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0021"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-standup-0027"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0037"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-standup-0014"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0011"
+      },
+      {
+        "by": "them",
+        "ro": "Și?",
+        "en": "And?"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0039"
+      },
+      {
+        "by": "them",
+        "ro": "Bravo!",
+        "en": "Well done!"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-decisions-01",
+    "title": "Picking an option",
+    "situation": "decisions",
+    "level": "A1",
+    "partner": "Mihai",
+    "setting": "You and a colleague have to choose between two options.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0001"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0019"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0044"
+      },
+      {
+        "by": "them",
+        "ro": "Prima e mai bună, dar e scumpă.",
+        "en": "The first one is better, but it is expensive."
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0032"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0012"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0041"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0016"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0003"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0005"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-decisions-02",
+    "title": "Asking for more time",
+    "situation": "decisions",
+    "level": "A1",
+    "partner": "Ioana",
+    "setting": "Your lead pitches an idea you are not sure about.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0030"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0006"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0029"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0031"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0007"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-decisions-0018"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0010"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0042"
+      },
+      {
+        "by": "them",
+        "ro": "Da, până luni.",
+        "en": "Yes, until Monday."
+      },
+      {
+        "by": "you",
+        "s": "s-a1-decisions-0015"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-coaching-01",
+    "title": "One-on-one",
+    "situation": "coaching",
+    "level": "A1",
+    "partner": "Ioana",
+    "setting": "Your manager checks in with you.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-coaching-0001"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-standup-0043"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-coaching-0015"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-coaching-0004"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-coaching-0042"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-meta-0018"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-coaching-0011"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0003"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-coaching-0009"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-coaching-0013"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-domain-01",
+    "title": "Checking the forecast",
+    "situation": "domain",
+    "level": "A1",
+    "partner": "Andrei",
+    "setting": "A colleague asks about the energy model.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-domain-0007"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-domain-0037"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-domain-0013"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-domain-0010"
+      },
+      {
+        "by": "them",
+        "ro": "Și?",
+        "en": "And?"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-domain-0002"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-domain-0029"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-domain-0022"
+      },
+      {
+        "by": "them",
+        "ro": "Perfect, mulțumesc!",
+        "en": "Great, thanks!"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-table-01",
+    "title": "At the restaurant",
+    "situation": "table",
+    "level": "A1",
+    "partner": "Chelnerul",
+    "setting": "You order for three at a restaurant. The waiter speaks first.",
+    "turns": [
+      {
+        "by": "them",
+        "ro": "Bună seara! Poftiți.",
+        "en": "Good evening! Come in."
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0054"
+      },
+      {
+        "by": "them",
+        "ro": "Ce doriți să beți?",
+        "en": "What would you (pl./formal) like to drink?"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0024"
+      },
+      {
+        "by": "them",
+        "ro": "Și de mâncare?",
+        "en": "And to eat?"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0056"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0046"
+      },
+      {
+        "by": "them",
+        "ro": "Da, avem.",
+        "en": "Yes, we do."
+      }
+    ]
+  },
+  {
+    "id": "d-a1-table-02",
+    "title": "Paying the bill",
+    "situation": "table",
+    "level": "A1",
+    "partner": "Andrei",
+    "setting": "Dinner with a friend is nearly over.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-table-0028"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0053"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-table-0033"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0064"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-table-0044"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0035"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0040"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0025"
+      },
+      {
+        "by": "them",
+        "ro": "Imediat.",
+        "en": "Right away."
+      }
+    ]
+  },
+  {
+    "id": "d-a1-getting-to-know-01",
+    "title": "Meeting someone new",
+    "situation": "getting-to-know",
+    "level": "A1",
+    "partner": "Ioana",
+    "setting": "You meet someone at a party.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0031"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0044"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0001"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0001"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0008"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0006"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0027"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0020"
+      },
+      {
+        "by": "them",
+        "ro": "Vorbești bine!",
+        "en": "You (sg.) speak well!"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0022"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-getting-to-know-02",
+    "title": "Weekends and food",
+    "situation": "getting-to-know",
+    "level": "A1",
+    "partner": "Mihai",
+    "setting": "A new friend asks what you like.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-me-0028"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0029"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0018"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-me-0048"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0019"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-getting-to-know-0044"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0007"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-table-0061"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-getting-to-know-0030"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-news-01",
+    "title": "Did you see the news?",
+    "situation": "news",
+    "level": "A1",
+    "partner": "Andrei",
+    "setting": "A friend wants to talk about the elections.",
+    "turns": [
+      {
+        "by": "them",
+        "s": "s-a1-news-0001"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-news-0036"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-news-0009"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-news-0013"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-news-0011"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-news-0019"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-news-0014"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-news-0040"
+      }
+    ]
+  },
+  {
+    "id": "d-a1-meta-01",
+    "title": "When you do not understand",
+    "situation": "meta",
+    "level": "A1",
+    "partner": "Ioana",
+    "setting": "Someone uses a word you do not know.",
+    "turns": [
+      {
+        "by": "them",
+        "ro": "Ieri am mâncat plăcintă.",
+        "en": "Yesterday I ate plăcintă."
+      },
+      {
+        "by": "you",
+        "s": "s-a1-meta-0034"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-meta-0030"
+      },
+      {
+        "by": "them",
+        "ro": "Ieri am mâncat plăcintă.",
+        "en": "Yesterday I ate plăcintă."
+      },
+      {
+        "by": "you",
+        "s": "s-a1-meta-0027"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-meta-0031"
+      },
+      {
+        "by": "them",
+        "s": "s-a1-meta-0036"
+      },
+      {
+        "by": "you",
+        "s": "s-a1-meta-0018"
+      }
+    ]
+  }
+]

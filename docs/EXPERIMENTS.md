@@ -316,3 +316,20 @@ Status values: `planned` → `live since YYYY-MM-DD` (set when the task's PR mer
   4. Does anything feel like it comes back too rarely now?
 - **Rollback:** each task is independent. Remove its hook (credit, guard, `g:` key or queue step) and the schedules stay valid.
 - **Observations:** _none yet_
+
+## EXP-13 · Dialogues · [T43](tasks/T43-dialogues.md)
+
+- **Status:** planned
+- **Request (2026-11-29):** "I'd really love to have some new functionality that allows me to continue practicing in the context of dialogue … as a next step of having the flashcards."
+- **Hypothesis:** saying sentences you already know as replies in a short conversation (a partner line you hear, then your line from its English) trains retrieval under conversational pressure, which isolated cards don't. Because your lines are existing sentences and credit their forms, dialogues replace some reviews instead of adding to them.
+- **Change:** a Dialogues list on Home; 12 A1 dialogues (one or two per situation except `me`, which is covered by getting-to-know) built from existing sentences plus a few short inline partner lines; i+1 readiness (all but one of your lines met); correct lines credit their forms (FR-R7 rules, primed and modelled lines excluded); wrong lines cost nothing.
+- **Expected felt difference:** "I can hold a little conversation", not just answer cards; partner lines are understood by ear.
+- **Check-in questions:**
+  1. Did you play any dialogues? Which felt most like a real conversation, and which felt artificial?
+  2. Is the English prompt the right cue, or would you rather answer from the partner's line alone (no English)?
+  3. Were dialogues ready when you wanted them, or mostly "learn first"?
+  4. Should dialogues branch (more than one good reply), or get longer?
+  5. Do you want to play the partner's side too (understanding the question, then asking it)?
+- **Rollback:** remove the Home link; dialogue credit is ordinary FR-R7 credit, so schedules stay valid.
+- **Observations:** _none yet_
+

@@ -46,6 +46,7 @@ Statuses: `todo` · `in-progress` · `review` · `done` · `blocked`. Update you
 | [T40](tasks/T40-priming-guard.md) | Priming guard: don't test a word just seen | 3.7 | T37 | done | ccr-6a3e3c59-rt0t5r | EXP-12. New `core/priming.js`; session view tracks shown units. Adds `onOptions` render option to `card-lr` so the view sees the `lr` distractors; `PRIMED_CREDIT` lives in `schedule.js` (re-exported by `priming.js`) to avoid an import cycle. |
 | [T41](tasks/T41-similar-sentences.md) | Near-identical sentences are siblings | 3.7 | none | done | ccr-9f091188-u2mxw7 | EXP-12. `core/similar.js` + `content.similarOf`; `g:` key in `cardKeys`. Real content: 85 groups covering 259 of 470 sentences. Golden fixture regenerated (similar due cards now buried). |
 | [T42](tasks/T42-claims-shape-cards.md) | Claims shape the cards | 3.7 | T38 | done | ccr-bfbe468e-4ocydg | EXP-12. `dropClaimDuplicates` queue step; 60-day claim check (`claimCheckDue`, gate in `dueCards`). |
+| [T43](tasks/T43-dialogues.md) | Dialogues: practise conversations built from your sentences | 3.8 | none | in-progress | ccr-0d53d646-dub5er | EXP-13. |
 
 **Phase 3.5 · Less repetition.** Every T25–T30 task is a product experiment logged in [`EXPERIMENTS.md`](EXPERIMENTS.md). When its PR merges, set the experiment's status to `live since <date>`.
 
@@ -56,6 +57,8 @@ Statuses: `todo` · `in-progress` · `review` · `done` · `blocked`. Update you
 - **Wave 1 (start now, 3 sessions):** T37, T38, T41. No dependencies on each other.
 - **Wave 2:** T40 once T37 is merged; T42 once T38 is merged; T39 once both T37 and T38 are merged.
 - **Overlaps:** several tasks touch `core/review.js` (each in its own function, through a one-call hook), `ui/views/session.js` (T37, T40), and `APP_VERSION` in `version.js` + `sw.js`. On a version conflict, take the higher version and bump the patch.
+
+**Phase 3.8 · Dialogues.** From the owner's 2026-11-29 request to practise conversation as the next step after flashcards (EXPERIMENTS.md, EXP-13). When T43 merges, set EXP-13 to `live since <date>`.
 
 **Code quality (Q).** From the 2026-11-01 code audit; see [Q00](tasks/Q00-code-quality-overview.md) for the rules and the waves. Q tasks don't change behavior, and each lands characterization tests before the code it rewrites. Q and T tasks are picked the same way (lowest-numbered `todo` with deps `done`), with T tasks first.
 
@@ -105,5 +108,6 @@ Phase 2:  T11 ← T08 · T12 ← T08,T11 · T13 ← T11,T12 · T14 ← T08 · T1
 Phase 3:  T19 ← T11 · T18 ← T11,T19 · T20 ← T08,T15 · T21 ← T11 · T22 ← T02 · T23 ← T17,T19,T22
 Phase 3.5: T25 · T30 (parallel) · T26 ← T25 · T28 ← T25 · T27 ← T25,T26 · T29 ← T25,T26
 Phase 3.6: T32 · T35 (parallel) · T33 ← T32 · T34 ← T33 · T36 ← T33
+Phase 3.8: T43 (no dependencies)
 Q track:  Q02 Q03 Q06 Q07 Q16 Q17 (parallel) · Q04 ← Q03 · Q10 ← Q06 · Q05 Q08 Q13 ← Q02 · Q09 ← Q04,Q10 · Q14 ← Q05 · Q15 ← Q08 · Q11 ← Q09 · Q12 ← Q11 · Q18 last
 ```

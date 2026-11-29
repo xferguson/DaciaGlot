@@ -24,6 +24,7 @@ app/                         # deployed site root (GitHub Pages)
       queue.js  due.js  spacing.js  review.js  schedule.js   # what session.js re-exports (Q11)
       time.js                # DAY_MS, dayKey, startOfDayPlus (local days)
       cards.js               # card id parsing/building, unlock rules
+      dialogue.js            # dialogue turns, readiness, credit, run records (§12)
     data/                    # side effects live here
       content.js             # fetch + index content packs
       store.js  migrations.js
@@ -32,7 +33,7 @@ app/                         # deployed site root (GitHub Pages)
       components/            # diacritic-bar.js, audio-button.js, toast.js, banner.js, topic-list.js, can-dos.js, session-summary.js …
         cards/               # card-*.js: one renderer per card type (moved from views/ in Q13)
       models/                # pure view models (dashboard, lists, lexeme, summary, card-lr, card-paradigm, hint); tests import these
-      views/                 # home.js, session.js, settings.js, lists.js, dashboard.js, lexeme.js, summary.js, cando.js (import core/, data/, components/, models/, dom.js only)
+      views/                 # home.js, session.js, settings.js, lists.js, dashboard.js, lexeme.js, summary.js, cando.js, dialogues.js, dialogue.js (import core/, data/, components/, models/, dom.js only)
   content/                   # see CONTENT_GUIDE.md
 scripts/validate-content.mjs
 test/*.test.mjs              # node --test; import from ../app/js/core/*
@@ -76,11 +77,12 @@ test/*.test.mjs              # node --test; import from ../app/js/core/*
  * @property {Map<string, string>} familyOf          sentence id → familyId
  * @property {Map<string, Set<string>>} familyForms  familyId → the `<lex>.<form>` units its members differ in
  * @property {Map<string, string[]>} familiesOfUnit  unit → familyIds it varies in
+ * @property {Map<string, Dialogue>} dialogues     // non-retired only; empty when the manifest lists none (T43, §12)
  * @property {Map<string, string[]>} similarOf       sentence id → its similar-sentence group (members, sorted, incl. itself); built by `similarGroups` (`core/similar.js`, T41); absent if it has no similar sentence
  */
 ```
 
-`manifest.json` pack entries are paths relative to `baseUrl` (`"lexemes/core.json"`); each id in `levels` loads `levels/<id>.json`; `patterns.json` is always at the root. `indexContent(raw)` is the pure half: it takes `{ manifest, patterns, lexemes, sentences, levels }` (parsed JSON, packs flattened) and drops retired sentences only.
+`manifest.json` pack entries are paths relative to `baseUrl` (`"lexemes/core.json"`); each id in `levels` loads `levels/<id>.json`; `patterns.json` is always at the root. `indexContent(raw)` is the pure half: it takes `{ manifest, patterns, lexemes, sentences, levels, dialogues? }` (parsed JSON, packs flattened) and drops retired sentences (and retired dialogues) only.
 
 `Lexeme.transparent` and `Pattern.divergent` (optional booleans, CONTENT_GUIDE §10) drive the Romance fast-track (FR-V3): see §6.2 step 2 and `applyCheck` in §8.
 
@@ -137,6 +139,7 @@ The session view calls `resolveFm` at render time and passes the presented id to
  * @property {number|null} lastCompactionAt
  * @property {Record<string, number>} difficult // cardId → ts: struggled with twice in one session (PRD FR-S9)
  * @property {Record<string, number>} claimed   // lexeme-form unit id (`lex.form`) → ts: "I can produce this" (PRD FR-R4, T28); default {}, no schema bump
+ * @property {Record<string, {runs: number, best: {correct: number, total: number}, lastAt: number}>} dialogues // dialogueId → finished runs (T43, FR-DL5); default {}, no schema bump
  */
 
 
@@ -402,3 +405,20 @@ pickVoice(voices, savedURI) → SpeechSynthesisVoice|null
 - `APP_VERSION` lives in `js/version.js`. Bump it on any shell change.
 - The cache name is `dg-${APP_VERSION}-${contentVersion}`.
 - `sw.js` precaches the shell list (a hard-coded array in `sw.js`, kept current by the task that adds files; the validator checks that every file under `app/js` and `app/css` is listed). Content JSON is cached on first fetch.
+
+## 12. Dialogues (`core/dialogue.js`, T43, PRD FR-DL1–DL5)
+
+A dialogue (CONTENT_GUIDE §2.5) is a list of turns. Dialogue lines are not stored cards: they have no entry in `CARD_SPEC` and no `CardState`; they only credit the `fm` cards of the forms you produce.
+
+```js
+DIALOGUE_NEW_MAX = 1
+dialogueTurns(dialogue, content) → {by, ro, en, sentenceId|null}[]   // missing/retired sentences dropped
+yourSentenceIds(dialogue, content) → string[]
+dialogueReadiness(dialogue, state, content) → {total, known, fresh: string[], ready}   // ready: fresh.length ≤ DIALOGUE_NEW_MAX
+dialogueRows(state, content) → row[]       // ready first, then fewest fresh, then title; rows carry runs/best
+lineUnits(sentence) → string[]             // word-form units on screen (priming, FR-S14)
+creditLine(state, {sentence, diff, grade, isNew, onScreen}, now) → AppState
+recordDialogue(state, id, {correct, total}, now) → AppState
+```
+
+`creditLine` returns `state` unchanged when `grade < 2`, the line was modelled (`isNew`: not in `seenSentences` when the run started), or nothing is left; otherwise it takes the `ok` cloze units of `erMisses(sentence, diff)` (all `erUnits` when the diff doesn't line up), drops pattern units and units in `onScreen`, and calls `creditProduced(state, units, grade, now)` (FR-R7). The run view (`ui/views/dialogue.js`, routes `#/dialogues` and `#/dialogue/<id>`) renders your lines with `components/cards/card-dialogue.js` on `answerCard`, grades with `gradeFromResult`, and on finishing calls `recordDialogue` and `addMinutes`.

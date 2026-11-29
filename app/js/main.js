@@ -123,6 +123,8 @@ async function boot() {
     lists: () => import("./ui/views/lists.js"),
     dashboard: () => import("./ui/views/dashboard.js"),
     lexeme: () => import("./ui/views/lexeme.js"),
+    dialogues: () => import("./ui/views/dialogues.js"),
+    dialogue: () => import("./ui/views/dialogue.js"),
   }, ctx);
 }
 
